@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Satellite Energy Beaming — Scroll-telling</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="progressBar"></div>
+  <button id="hamburger"><span class="bar"></span><span class="bar"></span><span class="bar"></span></button>
+  <div class="menu-overlay" id="menu"><br><br><a href="./about.html">About</a><a href="./team.html">Team</a><a href="./index.html">Home</a><form class="newsletter" onsubmit="event.preventDefault();alert('TODO!');"><input type="email" placeholder="Your email" required><button type="submit">Subscribe</button></form></div>
+
+  <!-- New Hero Section -->
+  <header id="intro-header" class="hero">
+    <div class="scene-bg"></div><div class="stars"></div>
+    <div class="hero-content" style="z-index: 999999">
+      <h1>ATENA – The Grid That Never Sleeps</h1>
+      <h2>Powering the Future of Space Infrastructure</h2>
+      <p>ATENA is building scalable, autonomous, and modular energy solutions for satellites and deep-space missions.</p>
+      <div id="scroll-hint" style="position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%); background: rgba(10,10,25,0.85); padding: 14px 28px; border-radius: 10px; color: #fff; font-size: 1.15rem; box-shadow: 0 4px 24px rgba(0,0,0,0.18); z-index: 2; opacity: 1; transition: opacity 0.7s; display: flex; flex-direction: column; align-items: center;">
+        Scroll down to discover our solution
+        <span class="down-arrow" style="display: block; margin-top: 10px;">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" style="display:block;" xmlns="http://www.w3.org/2000/svg">
+        <path d="M16 24L8 16H12V8H20V16H24L16 24Z" fill="#fff"/>
+          </svg>
+        </span>
+      </div>
+      <style>
+        #scroll-hint .down-arrow svg {
+          animation: pulse-arrow 1.2s infinite;
+        }
+        @keyframes pulse-arrow {
+          0% { transform: translateY(0) scale(1); opacity: 1; }
+          50% { transform: translateY(8px) scale(1.15); opacity: 0.7; }
+          100% { transform: translateY(0) scale(1); opacity: 1; }
+        }
+      </style>
+      <script>
+        window.addEventListener('scroll', function() {
+          const hint = document.getElementById('scroll-hint');
+          const max = window.innerHeight * 0.5;
+          const val = Math.max(0, 1 - window.scrollY / max);
+          hint.style.opacity = val;
+        });
+      </script>
+    </div>
+  </header>
+
+  <section id="stage">
+    <div class="scene-bg"></div><div class="stars"></div>
+    <div id="sat1" class="satellite"><div class="satellite-body"><div class="satellite-panel left"></div><div class="satellite-panel right"></div></div></div>
+    <div id="sat2" class="satellite"><div class="satellite-body"><div class="satellite-panel left"></div><div class="satellite-panel right"></div></div></div>
+    <div id="hbeam" style="transform: translate(-50%,50%) rotate(8deg);"></div>
+    <div id="earth"></div>
+    <div id="beam-box" class="hardware-detail"><div class="hardware-box"></div></div><div id="recv-box" class="hardware-detail"><div class="hardware-box"></div></div>
+    <div id="p1" class="text-panel"><h2>Energy Emergency!</h2><p>Alpha is a scientific research satellite, and has an important mission. <br> But unfortunately, he just incurred in a problem with its solar panels! <br> The million dollars mission is at risk.</p></div>
+    <div id="p2" class="text-panel"><h2>Rescure Arrives</h2><p>Beta is a satellite of the ATENA constellation, which can help Alpha! <br> It has what Alpha needs to restore its operativity and save the day.</p></div>
+    <div id="p3" class="text-panel"><h2>Energy Beaming</h2><p>Beta aligns with Alpha and starts beaming energy to Alpha, which is equipped with the receiving HW needed to accept the Wireless energy transmission from Beta.</p></div>
+    <div id="p4" class="text-panel"><h2>Recipient Hardware</h2><p>Alpha is equipped with the ATENA receiver module that enables the energy capturing and restore its full operational capacity. <br> The solar panel inconvenience, is just a bad memory.</p></div>
+    <div id="p5" class="text-panel"><h2>Beaming Hardware</h2><p>Beta mounts the ATENA beaming module, which allows it to beam energy directly to the satellite in-need through space!</p></div>
+    <div id="p6" class="text-panel"><h2>Restored Operations!</h2><p>Once Alpha is fully restored, it can continue its valuable mission. <br> Beta keeps orbiting waiting for the next rescue mission.</p></div>
+  </section>
+
+  <footer class="footer" style="background: #0d0d25; color: #ccc; padding: 3rem 1rem; font-family: Arial, sans-serif;">
+
+  <!-- Sponsors track -->
+  <div class="sponsors" style="overflow: hidden; margin-bottom: 2rem;">
+    <div class="sponsors-track" style="display: flex; gap: 2rem; animation: scrollSponsors 30s linear infinite;">
+      <img src="https://upload.wikimedia.org/wikipedia/en/d/df/ESA_Patch_2025.svg" alt="ESA" style="height: 50px; object-fit: contain;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/e/e5/NASA_logo.svg" alt="NASA" style="height: 50px; object-fit: contain;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/d/de/SpaceX-Logo.svg" alt="SpaceX" style="height: 50px; object-fit: contain;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/8/85/Jaxa_logo.svg" alt="JAXA" style="height: 50px; object-fit: contain;">
+      <!-- duplicated for seamless scroll -->
+      <img src="https://upload.wikimedia.org/wikipedia/en/d/df/ESA_Patch_2025.svg" alt="ESA dup" style="height: 50px; object-fit: contain;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/e/e5/NASA_logo.svg" alt="NASA dup" style="height: 50px; object-fit: contain;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/d/de/SpaceX-Logo.svg" alt="SpaceX dup" style="height: 50px; object-fit: contain;">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/8/85/Jaxa_logo.svg" alt="JAXA dup" style="height: 50px; object-fit: contain;">
+    </div>
+  </div>
+
+  <!-- Footer main content -->
+  <div class="footer-container" style="max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 2rem; justify-content: space-between;">
+    
+    <!-- Stay in touch -->
+<div class="footer-col stay-in-touch" style="flex: 1; min-width: 250px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 1.5rem;">
+  <p style="max-width: 280px; margin: 0 auto;">Subscribe to our newsletter to get the latest updates.</p>
+  <form class="newsletter" onsubmit="event.preventDefault();alert('Grazie!');"><input type="email" placeholder="Your email" required><button type="submit">Subscribe</button></form>
+</div>
+
+</section>
+
+<!-- Other pages -->
+<div class="footer-col other-pages" style="flex: 1; min-width: 200px; text-align: center; display: flex; flex-direction: column; gap: 1.5rem; justify-content: center;">
+  <nav style="display: flex; flex-direction: column; gap: 1rem; align-items: center;">
+    <a href="./about.html" style="color: #ccc; text-decoration: none; font-weight: 600;">Research</a>
+    <a href="./team.html" style="color: #ccc; text-decoration: none; font-weight: 600;">Team</a>
+    <a href="#top" style="color: #ccc; text-decoration: none; font-weight: 600;">Scroll up</a>
+  </nav>
+</div>
+
+<!-- Social handles -->
+<div class="footer-col social-handles" style="flex: 1; min-width: 200px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 1.5rem;">
+  <div style="display: flex; gap: 1.5rem; justify-content: center;">
+
+    <!-- Twitter white icon -->
+    <a href="https://x.com" target="_blank" rel="noopener" style="width: 28px; height: 28px;">
+      <svg role="img" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: 100%;">
+        <title>Twitter</title>
+        <path d="M22.46 6.011c-.793.352-1.644.588-2.538.694.912-.546 1.613-1.41 1.944-2.44-.854.506-1.8.873-2.805 1.07a4.48 4.48 0 0 0-7.64 4.086c-3.72-.186-7.02-1.97-9.23-4.68a4.48 4.48 0 0 0-.61 2.253c0 1.554.79 2.926 1.99 3.73-.734-.023-1.425-.225-2.03-.56v.056c0 2.17 1.54 3.98 3.58 4.39-.375.102-.77.157-1.18.157-.29 0-.57-.028-.84-.08.57 1.78 2.23 3.08 4.19 3.12a8.98 8.98 0 0 1-5.57 1.92c-.36 0-.71-.02-1.06-.06a12.67 12.67 0 0 0 6.86 2.01c8.23 0 12.73-6.82 12.73-12.73 0-.19-.004-.38-.013-.57.87-.63 1.62-1.42 2.22-2.32z"/>
+      </svg>
+    </a>
+
+    <!-- Instagram white icon -->
+    <a href="https://instagram.com" target="_blank" rel="noopener" style="width: 28px; height: 28px;">
+      <svg role="img" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: 100%;">
+        <title>Instagram</title>
+        <path d="M12 2.163c3.204 0 3.584 0.012 4.85 0.07 1.206 0.056 2.003 0.246 2.466 0.414a4.92 4.92 0 0 1 1.675 1.087 4.918 4.918 0 0 1 1.087 1.675c0.168 0.463 0.358 1.26 0.414 2.466 0.058 1.266 0.07 1.645 0.07 4.85s-0.012 3.584-0.07 4.85c-0.056 1.206-0.246 2.003-0.414 2.466a4.902 4.902 0 0 1-1.087 1.675 4.904 4.904 0 0 1-1.675 1.087c-0.463 0.168-1.26 0.358-2.466 0.414-1.266 0.058-1.645 0.07-4.85 0.07s-3.584-0.012-4.85-0.07c-1.206-0.056-2.003-0.246-2.466-0.414a4.918 4.918 0 0 1-1.675-1.087 4.916 4.916 0 0 1-1.087-1.675c-0.168-0.463-0.358-1.26-0.414-2.466-0.058-1.266-0.07-1.645-0.07-4.85s0.012-3.584 0.07-4.85c0.056-1.206 0.246-2.003 0.414-2.466a4.92 4.92 0 0 1 1.087-1.675 4.92 4.92 0 0 1 1.675-1.087c0.463-0.168 1.26-0.358 2.466-0.414 1.266-0.058 1.645-0.07 4.85-0.07zm0-2.163c-3.259 0-3.667 0.014-4.947 0.072-1.28 0.058-2.563 0.25-3.49 0.534a6.92 6.92 0 0 0-2.485 1.03 6.926 6.926 0 0 0-1.991 1.991 6.917 6.917 0 0 0-1.03 2.485c-0.284 0.927-0.476 2.21-0.534 3.49-0.059 1.28-0.072 1.688-0.072 4.947s0.014 3.667 0.072 4.947c0.058 1.28 0.25 2.563 0.534 3.49a6.918 6.918 0 0 0 1.03 2.485 6.925 6.925 0 0 0 1.991 1.991 6.918 6.918 0 0 0 2.485 1.03c0.927 0.284 2.21 0.476 3.49 0.534 1.28 0.059 1.688 0.072 4.947 0.072s3.667-0.014 4.947-0.072c1.28-0.058 2.563-0.25 3.49-0.534a6.916 6.916 0 0 0 2.485-1.03 6.916 6.916 0 0 0 1.991-1.991 6.92 6.92 0 0 0 1.03-2.485c0.284-0.927 0.476-2.21 0.534-3.49 0.059-1.28 0.072-1.688 0.072-4.947s-0.014-3.667-0.072-4.947c-0.058-1.28-0.25-2.563-0.534-3.49a6.92 6.92 0 0 0-1.03-2.485 6.92 6.92 0 0 0-1.991-1.991 6.916 6.916 0 0 0-2.485-1.03c-0.927-0.284-2.21-0.476-3.49-0.534-1.28-0.059-1.688-0.072-4.947-0.072z"/>
+        <path d="M12 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm0 10.162a3.999 3.999 0 1 1 0-7.998 3.999 3.999 0 0 1 0 7.998z"/>
+        <circle cx="18.406" cy="5.594" r="1.44"/>
+      </svg>
+    </a>
+
+    <!-- LinkedIn white icon -->
+    <a href="https://linkedin.com" target="_blank" rel="noopener" style="width: 28px; height: 28px;">
+      <svg role="img" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: 100%;">
+        <title>LinkedIn</title>
+        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-0.025-3.039-1.852-3.039-1.854 0-2.136 1.445-2.136 2.939v5.669h-3.554v-11.5h3.414v1.569h0.049c0.476-0.9 1.637-1.852 3.37-1.852 3.6 0 4.268 2.368 4.268 5.455v6.328zm-14.356-13.029c-1.144 0-2.07-0.926-2.07-2.07 0-1.145 0.926-2.07 2.07-2.07s2.07 0.925 2.07 2.07-0.926 2.07-2.07 2.07zm1.777 13.029h-3.554v-11.5h3.554v11.5zm16.132-20.452h-20.452c-1.1 0-2 0.9-2 2v20.452c0 1.1 0.9 2 2 2h20.452c1.1 0 2-0.9 2-2v-20.452c0-1.1-0.9-2-2-2z"/>
+      </svg>
+    </a>
+
+  </div>
+</div>
+
+
+
+  </div>
+
+  <style>
+    @keyframes scrollSponsors {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+  </style>
+
+</footer>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/ScrollTrigger.min.js"></script>
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.fromTo('#progressBar',{scaleX:0},{scaleX:1,ease:'none',scrollTrigger:{trigger:'#stage',start:'top top',end:'+=5200',scrub:true}});
+
+    const burger=document.getElementById('hamburger');
+    const menu=document.getElementById('menu');
+    burger.addEventListener('click',()=>{burger.classList.toggle('open');menu.classList.toggle('open');});
+
+    const tl=gsap.timeline({defaults:{ease:'power2.out'}});
+    tl.set(['#p1','#p2','#p3','#p4','#p5','#p6'],{autoAlpha:0,y:40});
+    tl.from('#sat1',{scale:0.3,duration:0.8})
+      .to('#p1',{autoAlpha:1,y:0,duration:0.5},'+=0.2')
+      .to('#p1',{autoAlpha:0,y:-40,duration:0.35})
+      .fromTo('#sat2',{opacity:0,x:120,y:60,scale:0.8},{opacity:1,x:0,y:0,scale:1,duration:0.9})
+      .to('#sat1',{x:-90,y:-40,scale:0.9,duration:0.9},'<')
+      .to('#p2',{autoAlpha:1,y:0,duration:0.5},'<0.2')
+      .to('#p2',{autoAlpha:0,y:-40,duration:0.35})
+      .to('#hbeam',{opacity:1,width:'50vw',duration:1,onStart:()=>document.getElementById('hbeam').classList.add('beam-active')})
+      .to('#p3',{autoAlpha:1,y:0,duration:0.5},'<0.2')
+      .to('#hbeam',{opacity:0,duration:0.6},'+=0.4')
+      .to('#p3',{autoAlpha:0,y:-40,duration:0.35})
+      .to(['#sat1','#sat2'],{opacity:0.2,duration:0.5},'<')
+      .to('#beam-box',{autoAlpha:1,scale:1,duration:0.8,ease:'back.out(1.4)'})
+      .to('#p4',{autoAlpha:1,y:0,duration:0.5},'<0.2')
+      .to('#p4',{autoAlpha:0,y:-40,duration:0.35})
+      .to('#recv-box',{autoAlpha:1,scale:1,duration:0.8,ease:'back.out(1.4)'})
+      .to('#p5',{autoAlpha:1,y:0,duration:0.5},'<0.2')
+      .to('#p5',{autoAlpha:0,y:-40,duration:0.35})
+      .to(['#beam-box','#recv-box'],{autoAlpha:0,duration:0.5},'<')
+      .to(['#sat1','#sat2'],{opacity:1,duration:0.5},'<')
+      .to('#sat1',{scale:1,x:-100,y:-40,boxShadow:'0 0 24px var(--accent1)',duration:0.8},'<')
+      .to('#p6',{autoAlpha:1,y:0,duration:0.6},'<0.2')
+      .to('#earth',{opacity:0.85,duration:1},'<')
+      .to('#p6',{autoAlpha:0,duration:0.6},'+=0.9');
+
+    ScrollTrigger.create({animation:tl,trigger:'#stage',start:'top top',end:'+=5200',scrub:true,pin:true,anticipatePin:1,onLeaveBack:()=>gsap.set(['#p1','#p2','#p3','#p4','#p5','#p6'],{autoAlpha:0})});
+
+    gsap.to('.stars',{yPercent:35,ease:'none',scrollTrigger:{trigger:'#stage',start:'top top',end:'+=5200',scrub:true}});
+  </script>
+</body>
+</html>
